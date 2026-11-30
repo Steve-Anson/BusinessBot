@@ -6,12 +6,23 @@ plugins {
 android {
     namespace = "com.example.businessbot"
     compileSdk = 35
+
     defaultConfig {
         applicationId = "com.example.businessbot"
         minSdk = 30
         targetSdk = 35
         versionCode = 3
         versionName = "0.3-screen-reader"
+    }
+
+    // Keep Java and Kotlin bytecode targets aligned for Gradle validation.
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
     }
 }
 
