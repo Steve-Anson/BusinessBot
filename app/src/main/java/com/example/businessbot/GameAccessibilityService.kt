@@ -3,6 +3,7 @@ package com.example.businessbot
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.ScreenshotResult
 import android.graphics.Bitmap
+import android.view.Display
 import android.os.Build
 import android.view.accessibility.AccessibilityEvent
 import android.util.Log
@@ -35,7 +36,7 @@ class GameAccessibilityService : AccessibilityService() {
 
     fun captureAndRead() {
         if (Build.VERSION.SDK_INT < 30 || !busy.compareAndSet(false, true)) return
-        takeScreenshot(mainExecutor, object : TakeScreenshotCallback {
+        takeScreenshot(Display.DEFAULT_DISPLAY, mainExecutor, object : TakeScreenshotCallback {
             override fun onSuccess(result: ScreenshotResult) {
                 val buffer = result.hardwareBuffer
                 val bitmap = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
